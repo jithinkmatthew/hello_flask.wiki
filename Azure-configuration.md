@@ -43,6 +43,28 @@ if __name__ == '__main__':
 
 ```
 
+gunicorn --bind 0.0.0.0:5000 wsgi:app
+
+```
+
+Create a service
+
+
+```[Unit]
+Description=My Awesome Application Service
+After=network.target
+
+[Service]
+User=farmer
+Group=www-data
+WorkingDirectory=/home/farmer/azure_flask
+Environment="PATH=/home/farmer/azure_flask/.env/bin"
+ExecStart=/home/farmer/azure_flask/.env/bin/gunicorn --workers 3 --bind unix:agrihire.sock -m 007 wsgi:app
+
+[Install]
+WantedBy=multi-user.target
+```
+
 
 
 
