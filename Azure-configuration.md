@@ -18,4 +18,21 @@ login again with new user
 
 `ssh farmer@<server>`
 
+Clone repo
+
+create virtual environment
+
+`python3 -m venv .venv`
+
+`source .venv/bin/activate`
+
+Install Gunicorn
+
+`pip install gunicorn`
+
+
+
+
+
+
 
